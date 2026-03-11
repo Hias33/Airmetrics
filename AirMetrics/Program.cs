@@ -13,9 +13,9 @@ class Program
     static async Task Main()
     {
         // Konfiguration laden
-        
-
+       
         string connString = m_config.GetConnectionString("PostgreSQL");
+        string raspIP = m_config.GetConnectionString("RaspIP");
 
         int counter = 0;
 
@@ -27,7 +27,7 @@ class Program
 
         IMqttClientOptions options = new MqttClientOptionsBuilder()
             .WithClientId("AirMetricsClient")
-            .WithTcpServer("192.168.178.120", 1883)
+            .WithTcpServer(raspIP, 1883)
             .Build();
 
         // Verbindung hergestellt
